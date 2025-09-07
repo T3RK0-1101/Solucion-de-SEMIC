@@ -147,7 +147,7 @@ namespace Solucion_de_SEMIC
             double x1 = detX / det;
             double x2 = detY / det;
 
-            txtResultados.Text = $"x1 = {x1}\r\nx2 = {x2}";
+            txtResultados.Text = $"x1 = {x1:F5}\r\nx2 = {x2:F5}";
         }
 
         private void Resolver3x3()
@@ -174,7 +174,7 @@ namespace Solucion_de_SEMIC
             // Multiplicar la inversa por el vector de constantes para obtener las soluciones
             double[] soluciones = MultiplicarMatrizPorVector(inversa, vectorConstantes);
 
-            txtResultados.Text = $"x1 = {soluciones[0]}\r\nx2 = {soluciones[1]}\r\nx3 = {soluciones[2]}";
+            txtResultados.Text = $"x1 = {soluciones[0]:F5}\r\nx2 = {soluciones[1]:F5}\r\nx3 = {soluciones[2]:F5}";
         }
 
         // 5. MÉTODOS AUXILIARES
