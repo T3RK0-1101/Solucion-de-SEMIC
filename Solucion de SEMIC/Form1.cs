@@ -55,6 +55,13 @@ namespace Solucion_de_SEMIC
 
         private void btnResolver_Click(object sender, EventArgs e)
         {
+            // NUEVA VALIDACIÓN: Verifica si todas las celdas tienen datos válidos antes de continuar
+            if (!ValidarDatosEnDataGridView())
+            {
+                MessageBox.Show("Por favor, rellena todos los campos con valores numéricos.", "Datos Incompletos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return; // Detiene la ejecución si la validación falla
+            }
+
             try
             {
                 RecolectarDatos();
@@ -128,6 +135,28 @@ namespace Solucion_de_SEMIC
                 }
                 vectorConstantes[i] = Convert.ToDouble(dgvMatriz.Rows[i].Cells[dimension].Value);
             }
+        }
+
+        // NUEVO MÉTODO DE VALIDACIÓN
+        private bool ValidarDatosEnDataGridView()
+        {
+            for (int i = 0; i < dimension; i++)
+            {
+                for (int j = 0; j < dimension + 1; j++)
+                {
+                    // Verifica si la celda es nula o si su valor es una cadena vacía
+                    if (dgvMatriz.Rows[i].Cells[j].Value == null || string.IsNullOrEmpty(dgvMatriz.Rows[i].Cells[j].Value.ToString()))
+                    {
+                        return false; // Retorna falso si encuentra una celda vacía
+                    }
+                    // Opcional: También puedes validar que sea un número válido
+                    if (!double.TryParse(dgvMatriz.Rows[i].Cells[j].Value.ToString(), out _))
+                    {
+                        return false;
+                    }
+                }
+            }
+            return true; // Retorna verdadero si todas las celdas están llenas
         }
 
         // 4. MÉTODOS DE RESOLUCIÓN
@@ -235,17 +264,13 @@ namespace Solucion_de_SEMIC
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
             // Limpiar el contenido de la DataGridView
-            // Esto borra todas las celdas, pero mantiene la estructura de la tabla.
             dgvMatriz.Rows.Clear();
-
-            // Volver a añadir las filas para que el usuario pueda ingresar nuevos datos.
-            // La 'dimension' es una variable de clase que guarda si es 2x2 o 3x3.
             dgvMatriz.Rows.Add(dimension);
 
             // Limpiar el cuadro de texto de los resultados
             txtResultados.Clear();
 
-            // Resetear las variables de clase para evitar que se usen datos antiguos
+            // Resetear las variables de clase
             matrizCoeficientes = null;
             vectorConstantes = null;
 
